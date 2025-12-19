@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* font */
+  --font-primary: "Overpass", sans-serif;
+  /* Font sizes */
+  --text-title: 24px;
+  --text-titleLg: 28px;
+  --text-body: 14px;
+  --text-bodyLg: 16px;
+  /* Color */
+  --color-bg: #131518;
+  --color-Grey900: #262E38;
+  --color-Grey500: #969FAD;
+  --color-Orange500: #FC7614;
+  /* Spacing */
+  --spacing-cardPy: 24px;
+  --spacing-cardPyLg: 32px;
+  --spacing-cardPx: 24px;
+  --spacing-mobile: 350px;
+  --spacing-desktop: 420px;
+}
+
+/*========== Typography ===========*/
+
+body {
+  color: var(--color-Grey500);
+  font-family: var(--font-primary);
+  font-size: var(--text-body);
+  line-height: 1.5;
+  background: var(--color-bg);
+
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font-size: var(--text-title); font-weight: bold; color: white;}
+
+@media (min-width: 640px) {
+  h1 {font-size: var(--text-titleLg);}
+  p {font-size: var(--text-bodyLg);}
+}
+
+
+@layer components {
+/* card body */
+.card {
+  @apply rounded-2xl py-cardPy px-cardPx sm:py-cardPyLg bg-linear-to-b from-[#232A34] to-[#181E27] flex flex-col gap-4 sm:gap-6
+}
+/* buttons */
+.primary-btn {
+  @apply rounded-2xl py-3 px-6 text-black font-bold tracking-wider bg-Orange500 cursor-pointer transition-colors duration-300 
+          hover:bg-white uppercase
+}
+.rating-btn {
+  @apply rounded-full font-bold flex justify-center items-center w-[50px] h-[50px] bg-Grey900 cursor-pointer transition-colors duration-300
+        hover:bg-white hover:text-black focus:bg-Orange500 focus:text-black
+}
+.containerPro {
+  @apply max-w-mobile sm:max-w-desktop mx-auto px-6
+} 
+.icon {
+  @apply rounded-full bg-Grey900 w-12 h-12 flex justify-center items-center
+}
+}
+
+
+
+
